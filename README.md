@@ -1,4 +1,4 @@
-# Mon Ventre Tranquille
+# Fod Tracker
 
 Une petite app web pour repérer les FODMAP dans son alimentation, à ouvrir dans le navigateur du téléphone.
 
