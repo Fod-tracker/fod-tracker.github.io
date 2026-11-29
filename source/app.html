@@ -7,7 +7,7 @@
 :root{
   --bg:#f3f6f4; --surface:#ffffff; --surface-2:#e8eeea; --ink:#17302a; --muted:#5b6f68; --line:#d3ddd8;
   --accent:#1f6f5c; --accent-ink:#ffffff;
-  --ok:#2e8b4f; --ok-bg:#e3f3e8; --mid:#c27a0e; --mid-bg:#fbefd9; --bad:#c63d32; --bad-bg:#fbe3e0;
+  --ok:#2e8b4f; --ok-bg:#e3f3e8; --mid:#c27a0e; --mid-bg:#fbefd9; --bad:#c63d32; --bad-bg:#fbe3e0; --grey:#5f6f69; --grey-bg:#e9ecea;
   --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r:14px;
@@ -15,11 +15,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1916; --surface:#17241f; --surface-2:#1f302a; --ink:#e4efea; --muted:#9db3aa; --line:#2c3f38;
   --accent:#5fc3a6; --accent-ink:#0c1a16;
-  --ok:#5cc985; --ok-bg:#16301f; --mid:#f0b04a; --mid-bg:#33270f; --bad:#ff7a6e; --bad-bg:#3a1a17; color-scheme:dark}}
+  --ok:#5cc985; --ok-bg:#16301f; --mid:#f0b04a; --mid-bg:#33270f; --bad:#ff7a6e; --bad-bg:#3a1a17; --grey:#9db3aa; --grey-bg:#26322e; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1916; --surface:#17241f; --surface-2:#1f302a; --ink:#e4efea; --muted:#9db3aa; --line:#2c3f38;
   --accent:#5fc3a6; --accent-ink:#0c1a16;
-  --ok:#5cc985; --ok-bg:#16301f; --mid:#f0b04a; --mid-bg:#33270f; --bad:#ff7a6e; --bad-bg:#3a1a17; color-scheme:dark}
+  --ok:#5cc985; --ok-bg:#16301f; --mid:#f0b04a; --mid-bg:#33270f; --bad:#ff7a6e; --bad-bg:#3a1a17; --grey:#9db3aa; --grey-bg:#26322e; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -104,12 +104,51 @@ body{margin:0}
 .live-frame{position:relative;width:min(80vw,340px);height:150px;border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
 .live-hint{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));left:16px;right:16px;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}
 .live-close{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);min-width:160px}
+body{margin:0}
+.spacer{flex:1}
+header.top h1{min-width:0}
+.who{font:inherit;font-weight:600;font-size:.85rem;display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;max-width:130px}
+.who span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.icon-btn{width:34px;height:34px;padding:0;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-family:var(--font-display);font-weight:700;flex:none}
+.linkbtn{font:inherit;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:500}
+.dot.gris{background:var(--grey)}
+.verdict.gris{background:var(--grey-bg)} .gris .light{background:var(--grey)}
+.subjs{display:flex;flex-direction:column}
+.subj{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.subj > div{min-width:0}
+.subj .hits{margin-top:8px}
+.emptybox{background:var(--surface-2);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tolbox{border-top:1px solid var(--line);padding-top:10px}
+.pchip{display:inline-flex;gap:6px;align-items:center}
+.swrow{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:32px;height:32px;padding:0;border-radius:50%;border:3px solid transparent}
+.sw[aria-pressed="true"]{border-color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;min-height:36px}
+.chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.chk.big{font-size:1.02rem}
+.chk span{min-width:0}
+.sub{margin-left:8px;padding-left:12px;border-left:3px solid var(--line)}
+.h3s{margin-top:8px;font-size:.98rem}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{display:inline-flex;gap:4px;align-items:center;padding:4px 4px 4px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:.9rem}
+.tchip button{width:26px;height:26px;padding:0;border-radius:50%;background:transparent;border:0;color:var(--muted);font-size:1.1rem;line-height:1}
+.btn-danger{background:var(--bad);color:#fff}
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(10,20,17,.6);overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#about{z-index:40}
+.sheet{max-width:560px;margin:0 auto;background:var(--surface);color:var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.sheet ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.sheet h3{margin-top:6px}
+textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;min-height:84px}
 </style>
 
 <div class="wrap">
   <header class="top">
     <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--accent)"/><circle cx="20" cy="11" r="4" fill="var(--bad)"/><circle cx="20" cy="20" r="4" fill="var(--mid)"/><circle cx="20" cy="29" r="4" fill="var(--ok)"/></svg>
-    <h1>Fod Tracker<small>Repérer les FODMAP, simplement</small></h1>
+    <h1>Fod Tracker<small>FODMAP, allergies et intolérances</small></h1>
+    <span class="spacer"></span>
+    <button class="who" id="whoBtn" type="button" data-go="profile"><span class="pdot" id="whoDot"></span><span id="whoName">Moi</span></button>
+    <button class="icon-btn" id="aboutBtn" type="button" data-go="about" aria-label="Avertissement, sources et confidentialité">i</button>
   </header>
 
   <!-- ============ SCANNER ============ -->
@@ -187,7 +226,81 @@ body{margin:0}
     <div id="recList" class="view" style="padding:0"></div>
   </section>
 
-  <p class="disclaimer">Cette app aide à repérer les FODMAP mais ne remplace pas l'avis d'un médecin ou d'un diététicien. Chaque personne a ses propres seuils de tolérance.</p>
+  <!-- ============ PROFIL ============ -->
+  <section class="view" id="view-profile" aria-labelledby="t-prof" hidden>
+    <div class="card">
+      <h2 id="t-prof">Profils</h2>
+      <p class="muted small">Chaque personne qui utilise ce téléphone a son profil. Pas de compte, pas de mot de passe : tout reste dans ce téléphone.</p>
+      <div class="chips" id="profList"></div>
+      <form class="row" id="newProfForm">
+        <label class="sr" for="newProfName">Nouveau profil</label>
+        <input type="text" id="newProfName" placeholder="Nouveau profil : prénom ou surnom" maxlength="30" autocomplete="off">
+        <button class="btn-soft" type="submit">Ajouter</button>
+      </form>
+    </div>
+    <div id="profEditor" class="view" style="padding:0"></div>
+    <div class="card">
+      <h3>Sauvegarder mes profils</h3>
+      <p class="muted small">Si tu changes de téléphone ou si tu effaces les données du navigateur, tes profils disparaissent. Garde une sauvegarde : elle ne contient que ce que tu as saisi.</p>
+      <div class="row"><button class="btn-soft" id="exportBtn" type="button">Exporter</button><button class="btn-soft" id="importBtn" type="button">Importer depuis le code</button></div>
+      <label class="sr" for="backupText">Code de sauvegarde</label>
+      <textarea class="code" id="backupText" placeholder="Le code de sauvegarde apparaît ici. Pour importer, colle-le ici puis touche « Importer »." spellcheck="false"></textarea>
+      <label class="btn btn-soft" for="importFile">Importer depuis un fichier</label>
+      <input class="sr" type="file" id="importFile" accept=".json,application/json,text/plain">
+      <div class="small muted" id="backupMsg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <p class="disclaimer">Fod Tracker est une aide, pas une garantie : il ne remplace ni un médecin, ni un diététicien, ni un allergologue. <button type="button" class="linkbtn" data-go="about">Avertissement, sources et confidentialité</button></p>
+</div>
+
+<datalist id="dl-foods"></datalist>
+
+<div class="overlay" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="w-title">
+  <div class="sheet">
+    <h2 id="w-title">Avant de commencer</h2>
+    <p><b>Fod Tracker est une aide, pas une garantie.</b> Il repère des ingrédients à partir de bases de données qui peuvent être incomplètes ou fausses.</p>
+    <ul>
+      <li>Il ne remplace pas l'avis d'un médecin, d'un diététicien ou d'un allergologue.</li>
+      <li>En cas d'allergie, relis toujours l'étiquette du produit.</li>
+      <li>Tes profils restent sur ce téléphone : pas de compte, aucune donnée personnelle envoyée.</li>
+    </ul>
+    <button class="btn-main btn-big" id="welcomeOk" type="button">J'ai compris</button>
+    <button class="btn-soft" id="welcomeMore" type="button">Voir les sources et la politique</button>
+  </div>
+</div>
+
+<div class="overlay" id="about" hidden role="dialog" aria-modal="true" aria-labelledby="a-title">
+  <div class="sheet">
+    <h2 id="a-title">Avertissement, sources et confidentialité</h2>
+    <p class="small muted">Première version, publiée le 29 novembre 2026. Elle sera complétée.</p>
+    <h3>Une aide, pas une garantie</h3>
+    <p class="small">Fod Tracker aide à repérer des ingrédients ou des aliments qui peuvent poser problème. Il peut se tromper, passer à côté d'un ingrédient ou s'appuyer sur des informations anciennes. Il ne pose aucun diagnostic et ne remplace pas l'avis d'un médecin, d'un diététicien ou d'un allergologue.</p>
+    <h3>Allergies</h3>
+    <ul class="small">
+      <li>Relis toujours l'étiquette du produit, même si l'app indique « Rien trouvé ».</li>
+      <li>Open Food Facts est rempli par des bénévoles : une fiche peut être incomplète, ancienne ou fausse. Les recettes des produits changent.</li>
+      <li>La mention « peut contenir » (traces) n'est pas toujours renseignée.</li>
+      <li>Quand les informations manquent, l'app affiche « gris : impossible de vérifier » et non « vert ».</li>
+      <li>En cas de réaction allergique grave, appelle les urgences (144 en Suisse, 15 ou 112 en France).</li>
+    </ul>
+    <h3>D'où viennent les informations</h3>
+    <ul class="small">
+      <li><b>Produits scannés</b> : base Open Food Facts (openfoodfacts.org), sous licence ODbL.</li>
+      <li><b>FODMAP</b> : niveaux et portions repris, sous une forme simplifiée, des informations publiques de l'université Monash (monashfodmap.com). Elles peuvent être dépassées : pour les valeurs à jour, consulte l'application officielle Monash FODMAP.</li>
+      <li><b>Allergènes</b> : la liste officielle des 14 allergènes à déclaration obligatoire (Union européenne et Suisse).</li>
+      <li><b>Ingrédients cachés</b> (par exemple caséine pour le lait) : règles écrites pour l'app, qui peuvent être incomplètes.</li>
+      <li><b>Ta liste « Je ne digère pas »</b> : ce que tu as saisi toi-même.</li>
+    </ul>
+    <h3>Confidentialité</h3>
+    <ul class="small">
+      <li>Pas de compte, pas d'e-mail, pas de mot de passe. Fod Tracker ne collecte aucune donnée sur toi et n'utilise aucun outil de suivi.</li>
+      <li>Tes profils sont enregistrés uniquement dans ce téléphone. Ils disparaissent si tu les supprimes ou si tu effaces les données du navigateur.</li>
+      <li>Quand tu scannes un produit, seul le numéro du code-barres est envoyé à Open Food Facts. L'image de la caméra reste sur ton téléphone.</li>
+      <li>Le site est hébergé par GitHub Pages, les polices viennent de Google Fonts et la lecture des codes-barres d'une bibliothèque servie par jsDelivr. Comme tout service en ligne, ils peuvent enregistrer des données techniques de connexion, comme l'adresse IP.</li>
+    </ul>
+    <button class="btn-main btn-big" id="aboutClose" type="button">Fermer</button>
+  </div>
 </div>
 
 <div class="live" id="live" hidden role="dialog" aria-label="Scan en direct">
@@ -205,6 +318,8 @@ body{margin:0}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Aliment</button>
     <button role="tab" id="tab-recipes" aria-controls="view-recipes" aria-selected="false" data-view="recipes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3v4M8 5v3M16 5v3"/></svg>Recettes</button>
+    <button role="tab" id="tab-profile" aria-controls="view-profile" aria-selected="false" data-view="profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
   </div>
 </nav>
 
@@ -215,7 +330,7 @@ body{margin:0}
 const $ = s => document.querySelector(s);
 const norm = s => (s||"").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’`]/g,"'").replace(/_/g," ");
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LABEL = {vert:"Vert", orange:"Orange", rouge:"Rouge"};
+const LABEL = {vert:"Vert", orange:"Orange", rouge:"Rouge", gris:"Gris"};
 const RANK = {vert:0, orange:1, rouge:2};
 
 /* ---------- base d'aliments ----------
@@ -337,7 +452,9 @@ const FOODS = [
 ["Lait de coco","creme de coco","vert","—","Pauvre en FODMAP à portion modérée.","Environ 60 à 120 ml en conserve."],
 // Protéines
 ["Viande","poulet, boeuf, porc, dinde, agneau, steak, jambon","vert","—","La viande nature ne contient pas de FODMAP. Attention aux marinades, saucisses et plats préparés (ail, oignon).","Portion normale."],
-["Poisson","saumon, thon, cabillaud, crevettes, fruits de mer, sardine","vert","—","Le poisson nature ne contient pas de FODMAP.","Portion normale."],
+["Poisson","saumon, thon, cabillaud, sardine, truite, maquereau","vert","—","Le poisson nature ne contient pas de FODMAP.","Portion normale."],
+["Crevettes et crustacés","crevette, crevettes, crabe, homard, langoustine, gambas","vert","—","Les crustacés nature ne contiennent pas de FODMAP.","Portion normale."],
+["Moules, huîtres et coquillages","moule, moules, huitre, huitres, calmar, poulpe, fruits de mer","vert","—","Les mollusques nature ne contiennent pas de FODMAP.","Portion normale."],
 ["Œufs","oeuf, oeufs, oeuf","vert","—","Ne contiennent pas de FODMAP.","Portion normale."],
 // Fruits à coque et graines
 ["Amandes","amande, poudre d'amande","orange","GOS","Tolérées en petite quantité.","Environ 10 amandes."],
@@ -401,7 +518,7 @@ const RULES = [
  {id:"fructose",label:"Fructose / sirop de glucose-fructose",level:"rouge",late:true,why:"Apporte du fructose en excès.",terms:["fructose","sirop de glucose-fructose","sirop de fructose-glucose","isoglucose","high fructose corn syrup","sirop de mais a haute teneur en fructose"]},
  {id:"polyols",label:"Polyols (sorbitol, mannitol, xylitol, maltitol…)",level:"rouge",why:"Les polyols fermentent dans l'intestin et provoquent souvent ballonnements et diarrhée.",terms:["sorbitol","mannitol","xylitol","maltitol","isomalt","lactitol","e420","e421","e953","e965","e966","e967","sirop de sorbitol","sirop de maltitol","polyols"]},
  {id:"erythritol",label:"Érythritol",level:"orange",why:"N'est pas classé FODMAP, mais à forte dose il peut gêner certaines personnes.",terms:["erythritol","e968"]},
- {id:"lactose",label:"Lait / lactose",level:"rouge",late:true,why:"Le lactose est un FODMAP. Si tu digères bien le lactose, ce n'est pas un problème pour toi.",terms:["lait","lactose","lait ecreme","lait entier","lait en poudre","poudre de lait","lait concentre","babeurre","milk","lait demi-ecreme"],except:["lait de coco","lait d'amande","lait de riz","lait d'avoine","lait de soja","sans lactose","lait delactose","lait delactose","proteines de lait","proteine de lait","proteines laitieres","matiere grasse lactique","matiere grasse laitiere","ferments lactiques","ferment lactique","acide lactique","lactate"]},
+ {id:"lactose",label:"Lait / lactose",level:"rouge",late:true,why:"Le lactose est un FODMAP.",terms:["lait","lactose","lait ecreme","lait entier","lait en poudre","poudre de lait","lait concentre","babeurre","milk","lait demi-ecreme"],except:["lait de coco","lait d'amande","lait de riz","lait d'avoine","lait de soja","sans lactose","lait delactose","lait delactose","proteines de lait","proteine de lait","proteines laitieres","matiere grasse lactique","matiere grasse laitiere","ferments lactiques","ferment lactique","acide lactique","lactate"]},
  {id:"lactoserum",label:"Lactosérum / crème / fromage frais",level:"orange",why:"Contiennent un peu de lactose.",terms:["lactoserum","petit-lait","petit lait","whey","creme","creme fraiche","fromage frais","ricotta","mascarpone","yaourt","yogourt"],except:["creme de coco","sans lactose"]},
  {id:"legumineuses",label:"Légumineuses",level:"rouge",late:true,why:"Riches en GOS (pois chiches, lentilles, haricots, farine de soja).",terms:["pois chiche","pois chiches","farine de pois chiche","lentille","lentilles","haricot rouge","haricots rouges","haricot blanc","haricots blancs","haricots","flageolet","flageolets","feve","feves","farine de soja","soja","lupin","farine de lupin","pois casses","chickpea","lentil","beans"],except:["proteine de soja","proteines de soja","lecithine de soja","lecithines de soja","huile de soja","sauce soja","sauce de soja","haricots verts","haricot vert","feves de cacao","feve de cacao","tofu ferme"]},
  {id:"pomme",label:"Pomme / poire",level:"rouge",late:true,why:"Riches en fructose et en sorbitol (y compris en jus ou en purée).",terms:["pomme","pommes","poire","poires","apple","pear","jus de pomme","puree de pomme"],except:["pomme de terre","pommes de terre","flocons de pomme de terre","amidon de pomme de terre","fecule de pomme de terre"]},
@@ -475,18 +592,106 @@ const RECIPES = [
   tip:"Une collation rapide qui reste dans la zone verte."}
 ];
 
+/* ---------- profils (ils restent dans le téléphone) ---------- */
+const FAM = {fructanes:"Fructanes", gos:"GOS", lactose:"Lactose", fructose:"Fructose", polyols:"Polyols"};
+const FAM_HELP = {fructanes:"blé, ail, oignon", gos:"légumineuses", lactose:"lait, yaourt", fructose:"miel, pomme", polyols:"champignons, sorbitol"};
+const RULE_FAM = {ail:["fructanes"],oignon:["fructanes"],ble:["fructanes"],seigle:["fructanes"],orge:["fructanes"],malt:["fructanes"],epeautre:["fructanes"],inuline:["fructanes"],
+  miel:["fructose"],agave:["fructose"],fructose:["fructose"],polyols:["polyols"],erythritol:[],lactose:["lactose"],lactoserum:["lactose"],legumineuses:["gos"],
+  pomme:["fructose","polyols"],fruits_riches:["fructose","polyols"],legumes_riches:["polyols","fructanes"],celeri:["polyols"],noix_riches:["gos","fructanes"],
+  fruits_secs_moyens:["gos","fructanes"],avocat:["polyols"],fenouil:["fructanes"],concentre:["fructose"]};
+RULES.forEach(r=>{ r.fam = RULE_FAM[r.id] || []; });
+
+/* Les 14 allergènes à déclaration obligatoire. off = étiquette Open Food Facts. */
+const ALLERGENS = [
+ {id:"gluten",label:"Gluten (blé, seigle, orge, avoine…)",short:"gluten",off:"en:gluten",terms:["gluten","ble","froment","seigle","orge","epeautre","kamut","avoine","triticale","semoule","couscous","boulgour","malt","seitan"],except:["sarrasin","ble noir","farine de sarrasin","sans gluten","semoule de mais","semoule de riz"]},
+ {id:"crustaces",label:"Crustacés (crevette, crabe, homard…)",short:"crustacés",off:"en:crustaceans",terms:["crustace","crevette","crabe","homard","langoustine","langouste","ecrevisse","gambas"],except:[]},
+ {id:"oeufs",label:"Œufs",short:"œufs",off:"en:eggs",terms:["oeuf","ovalbumine","lysozyme","e1105","albumine","egg"],except:[]},
+ {id:"poisson",label:"Poissons",short:"poisson",off:"en:fish",terms:["poisson","saumon","thon","cabillaud","morue","sardine","anchois","maquereau","truite","merlu","colin","surimi","hareng","aiglefin","dorade","fletan","fish"],except:[]},
+ {id:"arachides",label:"Arachides (cacahuètes)",short:"arachides",off:"en:peanuts",terms:["arachide","cacahuete","peanut"],except:[]},
+ {id:"soja",label:"Soja",short:"soja",off:"en:soybeans",terms:["soja","tofu","tempeh","edamame","miso","tamari"],except:[]},
+ {id:"lait",label:"Lait (et produits laitiers)",short:"lait",off:"en:milk",terms:["lait","lactose","lactoserum","petit-lait","caseine","caseinate","babeurre","beurre","creme","fromage","yaourt","yogourt","whey","ghee","mascarpone","ricotta","kefir","lactalbumine","lactoglobuline","milk"],except:["lait de coco","lait d'amande","lait de riz","lait d'avoine","lait de soja","lait de noisette","beurre de cacahuete","beurre de cacao","beurre de karite","beurre de coco","beurre de noix","creme de coco","creme de riz","creme de tartre","fromage vegetal","yaourt de soja","yaourt de coco","yaourt vegetal"]},
+ {id:"fruits_a_coque",label:"Fruits à coque (amande, noisette, noix…)",short:"fruits à coque",off:"en:nuts",terms:["amande","noisette","noix","cajou","pistache","pecan","macadamia","praline","pralin","gianduja","massepain"],except:["noix de coco","noix de muscade","noix de cola"]},
+ {id:"celeri",label:"Céleri",short:"céleri",off:"en:celery",terms:["celeri"],except:[]},
+ {id:"moutarde",label:"Moutarde",short:"moutarde",off:"en:mustard",terms:["moutarde","mustard"],except:[]},
+ {id:"sesame",label:"Sésame",short:"sésame",off:"en:sesame-seeds",terms:["sesame","tahini","tahin","gomasio"],except:[]},
+ {id:"sulfites",label:"Sulfites (anhydride sulfureux)",short:"sulfites",off:"en:sulphur-dioxide-and-sulphites",terms:["sulfite","sulphite","disulfite","metabisulfite","anhydride sulfureux","dioxyde de soufre","e220","e221","e222","e223","e224","e225","e226","e227","e228","so2"],except:[]},
+ {id:"lupin",label:"Lupin",short:"lupin",off:"en:lupin",terms:["lupin"],except:[]},
+ {id:"mollusques",label:"Mollusques (moule, huître, calmar…)",short:"mollusques",off:"en:molluscs",terms:["mollusque","moule","huitre","calmar","calamar","poulpe","seiche","escargot","saint-jacques","palourde","bulot","encornet","pieuvre","bigorneau","ormeau","petoncle","coquillage"],except:[]}
+];
+const AL_BY = Object.fromEntries(ALLERGENS.map(a=>[a.id,a]));
+
+/* Allergènes connus par aliment de la liste (nom exact de l'aliment) */
+const FC=["fruits_a_coque"];
+const FOOD_ALLERGENS = {
+ "Pain de blé":["gluten"],"Pâtes de blé":["gluten"],"Couscous de blé":["gluten"],"Pain au levain d'épeautre":["gluten"],"Seigle":["gluten"],"Orge":["gluten"],"Flocons d'avoine":["gluten"],"Bière":["gluten"],
+ "Vin":["sulfites"],"Lait de vache":["lait"],"Lait sans lactose":["lait"],"Yaourt nature":["lait"],"Yaourt sans lactose":["lait"],"Fromages affinés":["lait"],"Fromages frais":["lait"],"Crème fraîche":["lait"],"Beurre":["lait"],"Glace":["lait"],"Chocolat au lait":["lait"],
+ "Boisson d'amande":FC,"Boisson de soja":["soja"],"Tofu ferme":["soja"],"Tofu soyeux":["soja"],"Tempeh":["soja"],"Edamame":["soja"],"Sauce soja":["soja","gluten"],
+ "Œufs":["oeufs"],"Mayonnaise":["oeufs","moutarde"],"Moutarde":["moutarde"],"Poisson":["poisson"],"Crevettes et crustacés":["crustaces"],"Moules, huîtres et coquillages":["mollusques"],
+ "Amandes":FC,"Noix de cajou":FC,"Pistaches":FC,"Noix":FC,"Noix de pécan":FC,"Noix de macadamia":FC,"Noisettes":FC,"Cacahuètes":["arachides"],
+ "Céleri (branche)":["celeri"],"Céleri-rave":["celeri"]
+};
+
+const COLORS=["#1f6f5c","#2a6fb0","#8a4fb3","#c0508a","#c27a0e","#5b6f68"];
+const ST_KEY="ft2", MAX_PROFILES=12;
+function uid(){ return "p"+Math.random().toString(36).slice(2,10); }
+function strList(a){ return Array.isArray(a)? a.filter(x=>typeof x==="string").map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,100) : []; }
+function cleanProfile(p){
+  p = (p && typeof p==="object") ? p : {};
+  return {
+    id: typeof p.id==="string" && /^[a-z0-9]{3,20}$/i.test(p.id) ? p.id : uid(),
+    name: (typeof p.name==="string" && p.name.trim() ? p.name.trim() : "Profil").slice(0,30),
+    color: COLORS.includes(p.color) ? p.color : COLORS[0],
+    fodmap: !!p.fodmap,
+    tolFam: Array.isArray(p.tolFam) ? p.tolFam.filter(x=>FAM[x]) : [],
+    allergens: Array.isArray(p.allergens) ? p.allergens.filter(x=>AL_BY[x]) : [],
+    traces: ["ignore","warn","block"].includes(p.traces) ? p.traces : "warn",
+    avoid: strList(p.avoid), tolerate: strList(p.tolerate)
+  };
+}
+function defaultStore(){ const p=cleanProfile({name:"Moi",fodmap:true}); return {v:2,profiles:[p],active:p.id,accepted:false}; }
+function loadStore(){
+  try{
+    const s=JSON.parse(localStorage.getItem(ST_KEY));
+    if(s && Array.isArray(s.profiles) && s.profiles.length){
+      const profiles=s.profiles.slice(0,MAX_PROFILES).map(cleanProfile);
+      return {v:2, profiles, active: profiles.some(p=>p.id===s.active)?s.active:profiles[0].id, accepted:!!s.accepted};
+    }
+  }catch(e){}
+  return defaultStore();
+}
+let store = loadStore();
+function saveStore(){ try{ localStorage.setItem(ST_KEY, JSON.stringify(store)); }catch(e){} }
+function prof(){ return store.profiles.find(p=>p.id===store.active) || store.profiles[0]; }
+function watching(p){ return p.fodmap || p.allergens.length>0 || p.avoid.length>0; }
+
 /* ---------- onglets ---------- */
+const VIEWS=["scan","food","recipes","profile"];
 function show(view){
+  if(!VIEWS.includes(view)) view="scan";
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.view===view)));
-  ["scan","food","recipes"].forEach(v=>{ $("#view-"+v).hidden = v!==view; });
+  VIEWS.forEach(v=>{ $("#view-"+v).hidden = v!==view; });
+  if(view==="profile") renderProfile();
   try{ localStorage.setItem("mvt-tab", view); }catch(e){}
   window.scrollTo(0,0);
 }
 document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-go]"); if(!b) return;
+  if(b.dataset.go==="about") openOverlay("#about"); else show(b.dataset.go);
+});
+
+/* ---------- fenêtres : bienvenue et à propos ---------- */
+function syncOverflow(){ document.body.style.overflow = [...document.querySelectorAll(".overlay")].some(o=>!o.hidden) ? "hidden" : ""; }
+function openOverlay(id){ const o=$(id); o.hidden=false; syncOverflow(); o.scrollTop=0; const b=o.querySelector("button"); if(b) b.focus({preventScroll:true}); }
+function closeOverlay(id){ $(id).hidden=true; syncOverflow(); }
+$("#welcomeOk").addEventListener("click",()=>{ store.accepted=true; saveStore(); closeOverlay("#welcome"); });
+$("#welcomeMore").addEventListener("click",()=>openOverlay("#about"));
+$("#aboutClose").addEventListener("click",()=>closeOverlay("#about"));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#about").hidden) closeOverlay("#about"); });
 
 /* ---------- analyse d'une liste d'ingrédients ---------- */
 function splitTop(text){
-  const out=[]; let depth=0, cur="", start=0;
+  const out=[]; let depth=0, start=0;
   for(let i=0;i<text.length;i++){
     const c=text[i];
     if(c==="("||c==="[") depth++;
@@ -496,54 +701,298 @@ function splitTop(text){
   out.push({s:start,e:text.length});
   return out;
 }
-function rx(term){ return new RegExp("(^|[^a-z0-9])"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[\\s-]+")+"(?=$|[^a-z0-9])","g"); }
-function analyze(raw){
-  let text = norm(raw);
-  // on ignore les mentions de traces
-  text = text.replace(/(peut contenir|traces? (eventuelles? )?de|fabrique dans un atelier)[^.]*\.?/g, m=>" ".repeat(m.length));
-  const segs = splitTop(text);
-  const segIndex = pos => { for(let i=0;i<segs.length;i++) if(pos>=segs[i].s && pos<=segs[i].e) return i; return segs.length; };
+function rx(term){ return new RegExp("(^|[^a-z0-9])"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[\\s-]+")+"s?(?=$|[^a-z0-9])","g"); }
+function blank(t,list){ for(const ex of (list||[])) t=t.replace(rx(ex), m=>" ".repeat(m.length)); return t; }
+function findTerm(text,terms,except){
+  const t=blank(text,except); let best=null;
+  for(const term of terms){
+    const m=rx(term).exec(t);
+    if(m){ const pos=m.index+m[1].length; if(!best||pos<best.pos) best={pos,term}; }
+  }
+  return best;
+}
+function fodmapHits(main){
+  const segs=splitTop(main);
+  const segIndex=pos=>{ for(let i=0;i<segs.length;i++) if(pos>=segs[i].s && pos<=segs[i].e) return i; return segs.length; };
   const hits=[];
   for(const r of RULES){
-    let t=text;
-    for(const ex of (r.except||[])) t=t.replace(rx(ex), m=>" ".repeat(m.length));
-    let first=Infinity;
-    for(const term of r.terms){
-      const re=rx(term); let m;
-      while((m=re.exec(t))){ const p=m.index+m[1].length; if(p<first){first=p;} }
-    }
-    if(first<Infinity){
-      const idx=segIndex(first);
-      let level=r.level, late=false;
-      if(r.late && level==="rouge" && idx>=5){ level="orange"; late=true; }
-      hits.push({rule:r, level, idx, late});
-    }
+    const f=findTerm(main,r.terms,r.except); if(!f) continue;
+    const idx=segIndex(f.pos); let level=r.level, late=false;
+    if(r.late && level==="rouge" && idx>=5){ level="orange"; late=true; }
+    hits.push({rule:r,level,idx,late});
   }
   hits.sort((a,b)=>RANK[b.level]-RANK[a.level] || a.idx-b.idx);
-  const level = hits.reduce((acc,h)=>RANK[h.level]>RANK[acc]?h.level:acc,"vert");
-  return {level, hits, count:segs.filter(s=>text.slice(s.s,s.e).trim()).length};
+  return hits;
 }
-const SUMMARY = {
-  vert:["Plutôt compatible","Aucun ingrédient riche en FODMAP repéré dans la liste."],
-  orange:["Avec modération","Certains ingrédients peuvent gêner selon la quantité mangée."],
-  rouge:["Plutôt à éviter","Contient au moins un ingrédient riche en FODMAP."]
+/* ce que la personne a écrit (ex. « lait ») devient une liste de mots à chercher */
+function expandEntry(entry){
+  const e=norm(entry).trim(); const terms=new Set(); const except=new Set();
+  if(e.length<2) return {terms:[],except:[]};
+  terms.add(e);
+  for(const r of RULES){
+    if(r.terms.some(t=>t===e||t===e+"s") || norm(r.label)===e){ r.terms.forEach(t=>terms.add(t)); (r.except||[]).forEach(x=>except.add(x)); }
+  }
+  for(const f of INDEX){ if(f.keys.includes(e)||f.keys.includes(e+"s")) f.keys.forEach(k=>terms.add(k)); }
+  return {terms:[...terms], except:[...except]};
+}
+function entryMatchesRule(entry,r){
+  const e=norm(entry).trim(); if(e.length<3) return false;
+  return r.terms.some(t=>t===e||t===e+"s"||e===t+"s") || norm(r.label).includes(e);
+}
+function ruleTolerated(r,p){
+  if(r.fam.length && p.tolFam.length && r.fam.every(f=>p.tolFam.includes(f))) return "famille tolérée : "+r.fam.map(f=>FAM[f]).join(", ");
+  const e=p.tolerate.find(x=>entryMatchesRule(x,r));
+  return e ? "tu as indiqué tolérer : "+e : null;
+}
+const TRACE_RE=/(peut contenir|peuvent contenir|traces? (eventuelles? )?(de|d')|fabrique dans (un|une) (atelier|usine)|may contain)[^.]*\.?/g;
+function maxLevel(list){ return list.reduce((a,l)=>RANK[l]>RANK[a]?l:a,"vert"); }
+
+function analyzeProduct(p,profile){
+  const text=norm(p.text||"");
+  let traceText="";
+  const main=text.replace(TRACE_RE,m=>{ traceText+=" "+m; return " ".repeat(m.length); });
+  const hasText=text.trim().length>0;
+  const aT=(p.allergenTags||[]).filter(x=>typeof x==="string"), tT=(p.traceTags||[]).filter(x=>typeof x==="string");
+  const subjects=[];
+
+  if(profile.fodmap){
+    if(!hasText){
+      subjects.push({id:"fodmap",label:"FODMAP",level:"gris",line:"Pas de liste d'ingrédients : impossible de repérer les FODMAP."});
+    }else{
+      const items=[], tolerated=[];
+      for(const h of fodmapHits(main)){
+        const reason=ruleTolerated(h.rule,profile);
+        if(reason) tolerated.push({label:h.rule.label, why:h.rule.why, reason}); else items.push(h);
+      }
+      const level=maxLevel(items.map(h=>h.level));
+      subjects.push({id:"fodmap",label:"FODMAP",level,items,tolerated,
+        line: !items.length ? "Aucun ingrédient riche en FODMAP repéré." : level==="rouge" ? "Contient des ingrédients riches en FODMAP." : "Certains ingrédients peuvent gêner selon la quantité."});
+    }
+  }
+  for(const id of profile.allergens){
+    const a=AL_BY[id];
+    const inTags=aT.includes(a.off);
+    const f=hasText ? findTerm(main,a.terms,a.except) : null;
+    const trace=tT.includes(a.off) || !!findTerm(traceText,a.terms,a.except);
+    let level,line;
+    if(inTags||f){
+      level="rouge";
+      line="Contient "+a.short+(inTags?" (déclaré sur l'emballage)":" : « "+f.term+" » dans les ingrédients")+".";
+    }else if(trace){
+      if(profile.traces==="ignore"){ level="vert"; line="Traces possibles (« peut contenir »), que tu as choisi d'ignorer."; }
+      else if(profile.traces==="block"){ level="rouge"; line="Traces possibles (« peut contenir »). Tu as choisi de les bloquer."; }
+      else { level="orange"; line="Traces possibles (« peut contenir »)."; }
+    }else if(!hasText && !aT.length && !tT.length){
+      level="gris"; line="Impossible de vérifier : ni liste d'ingrédients, ni allergènes renseignés.";
+    }else{
+      level="vert"; line="Rien trouvé "+(hasText?"dans les ingrédients.":"dans les allergènes déclarés.");
+    }
+    subjects.push({id:"al-"+id,label:"Allergie : "+a.short,level,line});
+  }
+  if(profile.avoid.length){
+    const found=[];
+    for(const entry of profile.avoid){
+      const ex=expandEntry(entry);
+      const f=hasText && ex.terms.length ? findTerm(main,ex.terms,ex.except) : null;
+      if(f) found.push(entry);
+    }
+    subjects.push({id:"perso",label:"Ma liste « Je ne digère pas »",
+      level: found.length?"rouge":(hasText?"vert":"gris"),
+      line: found.length ? "Contient : "+found.join(", ")+"." : hasText ? "Rien trouvé de ta liste." : "Pas de liste d'ingrédients."});
+  }
+  return {subjects};
+}
+
+const FOOD_FAM_RX=[["fructanes",/fructane/],["gos",/\bgos\b/],["lactose",/lactose/],["fructose",/fructose/],["polyols",/polyol|sorbitol|mannitol/]];
+function foodFams(types){ const t=norm(types); return FOOD_FAM_RX.filter(([k,r])=>r.test(t)).map(x=>x[0]); }
+function foodMatches(f,entry){ const ex=expandEntry(entry); return f.keys.some(k=>ex.terms.includes(k)); }
+function analyzeFood(f,profile){
+  const subjects=[];
+  if(profile.fodmap){
+    let reason=null;
+    if(f.level!=="vert"){
+      if(f.fams.length && profile.tolFam.length && f.fams.every(x=>profile.tolFam.includes(x))) reason="famille tolérée : "+f.fams.map(x=>FAM[x]).join(", ");
+      else { const e=profile.tolerate.find(x=>foodMatches(f,x)); if(e) reason="tu as indiqué tolérer : "+e; }
+    }
+    const extra=`<p class="small">${esc(f.why)}</p><dl class="kv"><dt>Portion</dt><dd>${esc(f.portion)}</dd><dt>FODMAP</dt><dd>${esc(f.types)}</dd></dl>`;
+    if(reason) subjects.push({id:"fodmap",label:"FODMAP",level:"vert",line:"Pas de souci pour toi ("+reason+"). Détail dans « Ce que tu tolères ».",tolerated:[{label:f.name,why:f.why,reason}]});
+    else subjects.push({id:"fodmap",label:"FODMAP",level:f.level,extra,
+      line: f.level==="vert"?"Pauvre en FODMAP.":f.level==="orange"?"Ça dépend de la quantité.":"Riche en FODMAP."});
+  }
+  for(const id of profile.allergens){
+    const a=AL_BY[id];
+    const present=f.all.includes(id);
+    subjects.push({id:"al-"+id,label:"Allergie : "+a.short,level:present?"rouge":"vert",
+      line: present ? "Cet aliment contient "+a.short+" ou en contient souvent." : "Rien de connu dans ma liste. Elle est limitée : lis l'étiquette."});
+  }
+  if(profile.avoid.length){
+    const found=profile.avoid.filter(e=>foodMatches(f,e));
+    subjects.push({id:"perso",label:"Ma liste « Je ne digère pas »",level:found.length?"rouge":"vert",
+      line: found.length ? "Tu as indiqué ne pas digérer : "+found.join(", ")+"." : "Rien trouvé de ta liste."});
+  }
+  return {subjects};
+}
+
+/* ---------- affichage des verdicts ---------- */
+const VTXT={
+  vert:["Rien trouvé pour tes critères","Aucun problème repéré pour ce que tu surveilles."],
+  orange:["À surveiller","Au moins un point d'attention, sans élément à éviter."],
+  rouge:["À éviter pour toi","Au moins un élément que tu as choisi d'éviter."],
+  gris:["Impossible de vérifier","Il manque des informations pour être sûr. Lis l'étiquette."]
 };
+function combine(subjects){
+  const ls=subjects.map(s=>s.level);
+  return ls.includes("rouge")?"rouge":ls.includes("gris")?"gris":ls.includes("orange")?"orange":"vert";
+}
 function verdictHTML(level,title,sub){
   return `<div class="verdict ${level}"><div class="light" aria-hidden="true">${LABEL[level]}</div><div class="body"><h2>${esc(title)}</h2><p class="small">${esc(sub)}</p></div></div>`;
 }
-function analysisHTML(raw, opts={}){
-  const a=analyze(raw);
-  let h="";
+function emptyProfileHTML(){
+  return `<div class="emptybox"><b>Tu ne surveilles rien pour l'instant.</b><p class="small">Choisis ce que tu veux repérer (FODMAP, allergies, aliments à éviter) dans ton profil.</p><button class="btn-main" type="button" data-go="profile">Ouvrir mon profil</button></div>`;
+}
+function subjectHTML(s){
+  let h=`<div class="subj"><span class="dot ${s.level}" role="img" aria-label="${LABEL[s.level]}"></span><div><strong>${esc(s.label)}</strong><p class="small">${esc(s.line)}</p>`;
+  if(s.items && s.items.length) h+=`<ul class="hits">`+s.items.map(x=>`<li><span class="dot ${x.level}" role="img" aria-label="${LABEL[x.level]}"></span><div><strong>${esc(x.rule.label)}</strong><p class="small">${esc(x.rule.why)}${x.late?" Il apparaît loin dans la liste, donc probablement en petite quantité.":""}</p></div></li>`).join("")+`</ul>`;
+  if(s.extra) h+=s.extra;
+  return h+`</div></div>`;
+}
+function tolHTML(subjects){
+  const tol=subjects.flatMap(s=>s.tolerated||[]); if(!tol.length) return "";
+  return `<details class="faq small tolbox"><summary>Ce que tu tolères (${tol.length})</summary><ul class="hits">`+tol.map(t=>`<li><span class="dot vert" aria-hidden="true"></span><div><strong>${esc(t.label)}</strong><p class="small">${esc(t.why||"")} <span class="muted">(${esc(t.reason)})</span></p></div></li>`).join("")+`</ul></details>`;
+}
+function resultBlock(r,profile,title){
+  const level=combine(r.subjects);
+  let h=`<p class="eyebrow">Verdict pour ${esc(profile.name)}</p>`;
+  h+=verdictHTML(level, title || `${LABEL[level]} : ${VTXT[level][0]}`, title ? `${LABEL[level]} : ${VTXT[level][0]}` : VTXT[level][1]);
+  h+=`<div class="subjs">`+r.subjects.map(subjectHTML).join("")+`</div>`+tolHTML(r.subjects);
+  if(profile.allergens.length) h+=`<p class="note"><b>Vérifie toujours l'étiquette.</b> Open Food Facts est rempli par des bénévoles et peut être incomplet. Fod Tracker ne garantit pas l'absence d'un allergène.</p>`;
+  return h;
+}
+function analysisHTML(p, opts={}){
+  const profile=prof(); let h="";
   if(opts.example) h+=`<span class="example-badge">Exemple</span>`;
   if(opts.head) h+=opts.head;
-  h+=verdictHTML(a.level, `${LABEL[a.level]} : ${SUMMARY[a.level][0]}`, SUMMARY[a.level][1]);
-  if(a.hits.length){
-    h+=`<h3>Ingrédients en cause</h3><ul class="hits">`+a.hits.map(x=>`<li><span class="dot ${x.level}" aria-label="${LABEL[x.level]}"></span><div><strong>${esc(x.rule.label)}</strong><p class="small">${esc(x.rule.why)}${x.late?" Il apparaît loin dans la liste, donc probablement en petite quantité.":""}</p></div></li>`).join("")+`</ul>`;
-  }
-  h+=`<details class="faq small"><summary>Liste d'ingrédients analysée</summary><p class="muted">${esc(raw)}</p></details>`;
+  h+= watching(profile) ? resultBlock(analyzeProduct(p,profile),profile) : emptyProfileHTML();
+  h+=`<details class="faq small"><summary>Liste d'ingrédients analysée</summary><p class="muted">${esc(p.text||"(aucune)")}</p></details>`;
   h+=`<p class="note">L'analyse se base sur les ingrédients, pas sur leurs quantités exactes. Les ingrédients sont listés du plus abondant au moins abondant.</p>`;
   return h;
 }
+let lastScan=null, lastFood=null;
+function setScan(fn){ lastScan=fn; $("#scanResult").innerHTML=fn(); }
+function renderLast(){
+  if(lastScan) $("#scanResult").innerHTML=lastScan();
+  if(lastFood) $("#foodResult").innerHTML=lastFood();
+}
+
+/* ---------- écran « Profil » ---------- */
+let confirmDel=false;
+function updateChip(){ const p=prof(); $("#whoDot").style.background=p.color; $("#whoName").textContent=p.name; $("#whoBtn").setAttribute("aria-label","Profil actif : "+p.name+". Changer de profil"); }
+function chipsHTML(kind,list){
+  return list.length ? `<div class="tchips">`+list.map((e,i)=>`<span class="tchip">${esc(e)}<button type="button" data-rm="${kind}" data-i="${i}" aria-label="Retirer ${esc(e)}">×</button></span>`).join("")+`</div>` : `<p class="small muted">Rien pour l'instant.</p>`;
+}
+function renderProfile(){
+  const p=prof();
+  const fid = document.activeElement && document.activeElement.id;
+  $("#profList").innerHTML=store.profiles.map(x=>`<button type="button" class="chip pchip" data-pid="${esc(x.id)}" aria-pressed="${x.id===p.id}"><span class="pdot" style="background:${x.color}"></span>${esc(x.name)}</button>`).join("");
+  $("#newProfForm").hidden = store.profiles.length>=MAX_PROFILES;
+  const al=ALLERGENS.map(a=>`<label class="chk" for="al-${a.id}"><input type="checkbox" id="al-${a.id}" data-al="${a.id}" ${p.allergens.includes(a.id)?"checked":""}><span>${esc(a.label)}</span></label>`).join("");
+  const fam=Object.keys(FAM).map(k=>`<label class="chk" for="fam-${k}"><input type="checkbox" id="fam-${k}" data-fam="${k}" ${p.tolFam.includes(k)?"checked":""}><span>${FAM[k]} <span class="muted small">(${FAM_HELP[k]})</span></span></label>`).join("");
+  const tr=[["ignore","Ignorer les traces"],["warn","Me prévenir (orange)"],["block","Bloquer (rouge)"]].map(([v,l])=>`<label class="chk" for="tr-${v}"><input type="radio" name="traces" id="tr-${v}" value="${v}" ${p.traces===v?"checked":""}><span>${l}</span></label>`).join("");
+  const sw=COLORS.map(c=>`<button type="button" class="sw" data-color="${c}" style="background:${c}" aria-label="Couleur ${c}" aria-pressed="${p.color===c}"></button>`).join("");
+  const del = store.profiles.length<2 ? `<p class="small muted">Il faut garder au moins un profil.</p>` :
+    confirmDel ? `<p class="small"><b>Supprimer « ${esc(p.name)} » pour de bon ?</b></p><div class="row"><button type="button" class="btn-danger" data-delok="1">Oui, supprimer</button><button type="button" class="btn-soft" data-delno="1">Annuler</button></div>`
+               : `<button type="button" class="btn-soft" data-del="1">Supprimer ce profil</button>`;
+  $("#profEditor").innerHTML=`
+    <div class="card"><h3>Profil de ${esc(p.name)}</h3>
+      <label class="small muted" for="pname">Prénom ou surnom (il peut être inventé)</label>
+      <input type="text" id="pname" value="${esc(p.name)}" maxlength="30" autocomplete="off">
+      <div class="swrow" role="group" aria-label="Couleur du profil">${sw}</div>
+      ${del}</div>
+    <div class="card"><h3>Ce que je surveille</h3>
+      <label class="chk big" for="fodmapOn"><input type="checkbox" id="fodmapOn" ${p.fodmap?"checked":""}><span><b>Colopathie fonctionnelle (FODMAP)</b></span></label>
+      ${p.fodmap?`<div class="sub"><p class="small muted">Familles que je tolère (après la réintroduction) :</p>${fam}</div>`:""}
+      <h3 class="h3s">Allergies</h3>${al}
+      <h3 class="h3s">Traces « peut contenir »</h3>${tr}
+      <p class="small muted">Pour une allergie sévère ou une maladie cœliaque, choisis « Bloquer ».</p></div>
+    <div class="card"><h3>Je ne digère pas</h3>
+      <p class="small muted">Des aliments ou ingrédients que tu sais mal supporter. Ils donneront un verdict rouge.</p>
+      ${chipsHTML("avoid",p.avoid)}
+      <form class="row" data-add="avoid"><label class="sr" for="add-avoid">Ajouter un aliment à éviter</label><input type="text" id="add-avoid" list="dl-foods" placeholder="Ex. : poivron, café…" maxlength="40" autocomplete="off"><button class="btn-soft" type="submit">Ajouter</button></form></div>
+    <div class="card"><h3>Je tolère</h3>
+      <p class="small muted">Ce qui passe bien pour toi. Ces éléments ne rendent plus un produit orange ou rouge, et restent visibles dans un volet fermé.</p>
+      ${chipsHTML("tolerate",p.tolerate)}
+      <form class="row" data-add="tolerate"><label class="sr" for="add-tolerate">Ajouter un aliment toléré</label><input type="text" id="add-tolerate" list="dl-foods" placeholder="Ex. : lait, ail…" maxlength="40" autocomplete="off"><button class="btn-soft" type="submit">Ajouter</button></form></div>`;
+  if(fid){ const el=document.getElementById(fid); if(el && el.focus) el.focus({preventScroll:true}); }
+}
+function commit(){ saveStore(); updateChip(); renderProfile(); renderLast(); }
+function toggle(list,v,on){ const i=list.indexOf(v); if(on&&i<0) list.push(v); if(!on&&i>=0) list.splice(i,1); }
+
+$("#profList").addEventListener("click",e=>{ const b=e.target.closest("[data-pid]"); if(!b) return; store.active=b.dataset.pid; confirmDel=false; commit(); });
+$("#newProfForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const inp=$("#newProfName"); const name=inp.value.trim(); if(!name||store.profiles.length>=MAX_PROFILES) return;
+  const p=cleanProfile({name,color:COLORS[store.profiles.length%COLORS.length]});
+  store.profiles.push(p); store.active=p.id; confirmDel=false; inp.value=""; commit();
+});
+$("#profEditor").addEventListener("change",e=>{
+  const t=e.target, p=prof();
+  if(t.dataset.al) toggle(p.allergens,t.dataset.al,t.checked);
+  else if(t.dataset.fam) toggle(p.tolFam,t.dataset.fam,t.checked);
+  else if(t.id==="fodmapOn") p.fodmap=t.checked;
+  else if(t.name==="traces") p.traces=t.value;
+  else if(t.id==="pname") p.name=t.value.trim().slice(0,30)||p.name;
+  else return;
+  commit();
+});
+$("#profEditor").addEventListener("click",e=>{
+  const p=prof(), b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.color){ p.color=b.dataset.color; commit(); }
+  else if(b.dataset.rm){ p[b.dataset.rm].splice(+b.dataset.i,1); commit(); }
+  else if(b.dataset.del){ confirmDel=true; renderProfile(); }
+  else if(b.dataset.delno){ confirmDel=false; renderProfile(); }
+  else if(b.dataset.delok){
+    store.profiles=store.profiles.filter(x=>x.id!==p.id); store.active=store.profiles[0].id; confirmDel=false; commit();
+  }
+});
+$("#profEditor").addEventListener("submit",e=>{
+  e.preventDefault();
+  const form=e.target.closest("form[data-add]"); if(!form) return;
+  const kind=form.dataset.add, inp=form.querySelector("input"); const v=inp.value.trim().slice(0,40); if(!v) return;
+  const list=prof()[kind];
+  if(!list.some(x=>norm(x)===norm(v)) && list.length<100) list.push(v);
+  commit();
+  const again=document.getElementById("add-"+kind); if(again) again.focus({preventScroll:true});
+});
+
+/* sauvegarde et import des profils */
+function backupMsg(t){ $("#backupMsg").textContent=t; }
+$("#exportBtn").addEventListener("click",async()=>{
+  const data=JSON.stringify({app:"fod-tracker",v:1,profiles:store.profiles},null,1);
+  $("#backupText").value=data;
+  let copied=false;
+  try{ await navigator.clipboard.writeText(data); copied=true; }catch(e){}
+  try{
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type:"application/json"})); a.download="fod-tracker-profils.json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }catch(e){}
+  backupMsg("Sauvegarde prête. "+(copied?"Le code est copié. ":"")+"Il est affiché ci-dessous : garde-le dans une note ou un message à toi-même. Un fichier est aussi proposé au téléchargement.");
+});
+function importText(txt){
+  let d; try{ d=JSON.parse(txt); }catch(e){ backupMsg("Ce texte n'est pas une sauvegarde valide."); return; }
+  const arr=Array.isArray(d)?d:(d&&d.profiles);
+  if(!Array.isArray(arr)||!arr.length){ backupMsg("Aucun profil trouvé dans ce texte."); return; }
+  const room=MAX_PROFILES-store.profiles.length;
+  if(room<=0){ backupMsg("Tu as déjà "+MAX_PROFILES+" profils. Supprime-en un d'abord."); return; }
+  const imported=arr.filter(x=>x&&typeof x==="object").slice(0,room).map(x=>cleanProfile({...x,id:undefined}));
+  store.profiles.push(...imported); store.active=imported[0].id; confirmDel=false; commit();
+  backupMsg(imported.length+" profil(s) importé(s).");
+}
+$("#importBtn").addEventListener("click",()=>{ const t=$("#backupText").value.trim(); if(!t){ backupMsg("Colle d'abord le code de sauvegarde dans la case."); return; } importText(t); });
+$("#importFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; e.target.value=""; if(!f) return;
+  if(f.size>500000){ backupMsg("Ce fichier est trop gros pour être une sauvegarde."); return; }
+  const r=new FileReader(); r.onload=()=>importText(String(r.result)); r.onerror=()=>backupMsg("Impossible de lire ce fichier."); r.readAsText(f);
+});
 
 /* ---------- scanner ---------- */
 const scanStatus=$("#scanStatus"), scanResult=$("#scanResult");
@@ -627,21 +1076,21 @@ async function lookup(code){
   let data=null, netErr=false;
   try{
     const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),9000);
-    const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_fr,brands,ingredients_text_fr,ingredients_text,image_front_small_url`,{signal:ctl.signal});
+    const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_fr,brands,ingredients_text_fr,ingredients_text,image_front_small_url,allergens_tags,traces_tags`,{signal:ctl.signal});
     clearTimeout(tm);
     data=await r.json();
   }catch(e){ netErr=true; }
   scanStatus.textContent="";
   if(netErr){
-    scanResult.innerHTML=`<h3>Produit ${esc(code)}</h3>
+    setScan(()=>`<h3>Produit ${esc(code)}</h3>
       <p class="small">L'app n'a pas pu joindre Open Food Facts depuis cette page.</p>
       <a class="btn btn-soft" href="${offPage}" target="_blank" rel="noopener">Voir le produit sur Open Food Facts</a>
-      <p class="note">Tu peux copier la liste d'ingrédients depuis cette fiche et la coller plus bas, ou photographier l'emballage.</p>`;
+      <p class="note">Tu peux copier la liste d'ingrédients depuis cette fiche et la coller plus bas, ou photographier l'emballage.</p>`);
     $("#ingrText").focus({preventScroll:true});
     return;
   }
   if(!data || data.status!==1 || !data.product){
-    scanResult.innerHTML=`<h3>Produit introuvable</h3><p class="small">Le code ${esc(code)} n'est pas dans Open Food Facts. Tu peux analyser la liste d'ingrédients de l'emballage juste en dessous.</p>`;
+    setScan(()=>`<h3>Produit introuvable</h3><p class="small">Le code ${esc(code)} n'est pas dans Open Food Facts. Tu peux analyser la liste d'ingrédients de l'emballage juste en dessous.</p>`);
     return;
   }
   const p=data.product;
@@ -649,11 +1098,9 @@ async function lookup(code){
   const ingr=p.ingredients_text_fr||p.ingredients_text||"";
   const img = p.image_front_small_url && /^https:\/\//.test(p.image_front_small_url) ? `<img src="${esc(p.image_front_small_url)}" alt="" onerror="this.remove()">` : "";
   const head=`<div class="product">${img}<div><h3>${esc(name)}</h3><p class="small muted">${esc(p.brands||"")} · ${esc(code)}</p></div></div>`;
-  if(!ingr.trim()){
-    scanResult.innerHTML=head+`<p class="small">La liste d'ingrédients n'est pas encore renseignée pour ce produit. Tu peux la photographier ou la recopier plus bas.</p><a href="${offPage}" target="_blank" rel="noopener">Voir la fiche</a>`;
-    return;
-  }
-  scanResult.innerHTML=analysisHTML(ingr,{head})+`<a class="small" href="${offPage}" target="_blank" rel="noopener">Voir la fiche sur Open Food Facts</a>`;
+  const pr={text:ingr, allergenTags:Array.isArray(p.allergens_tags)?p.allergens_tags:[], traceTags:Array.isArray(p.traces_tags)?p.traces_tags:[]};
+  const extra=(ingr.trim()?"":`<p class="small">La liste d'ingrédients n'est pas encore renseignée pour ce produit. Tu peux la photographier ou la recopier plus bas.</p>`)+`<a class="small" href="${offPage}" target="_blank" rel="noopener">Voir la fiche sur Open Food Facts</a>`;
+  setScan(()=>analysisHTML(pr,{head})+extra);
 }
 
 /* ---------- analyse manuelle + photo de la liste (via Claude) ---------- */
@@ -661,7 +1108,7 @@ $("#ingrBtn").addEventListener("click", ()=>{
   const t=$("#ingrText").value.trim();
   if(!t){ $("#ingrStatus").textContent="Écris ou colle d'abord la liste d'ingrédients."; return; }
   $("#ingrStatus").textContent="";
-  scanResult.innerHTML=analysisHTML(t,{head:`<h3>Ta liste d'ingrédients</h3>`});
+  setScan(()=>analysisHTML({text:t},{head:`<h3>Ta liste d'ingrédients</h3>`}));
   scanResult.scrollIntoView({behavior:"smooth",block:"start"});
 });
 let sample=null;
@@ -681,7 +1128,7 @@ $("#ingrPhoto").addEventListener("change", async e=>{
     const t=(text||"").trim().replace(/^ingr[ée]dients?\s*:\s*/i,"");
     if(!t || /^AUCUNE/i.test(t)){ st.textContent="Je n'ai pas trouvé de liste d'ingrédients lisible. Essaie une photo plus nette, bien à plat."; return; }
     $("#ingrText").value=t; st.textContent="Liste lue. Vérifie-la si besoin, puis voici l'analyse :";
-    scanResult.innerHTML=analysisHTML(t,{head:`<h3>Liste lue sur la photo</h3>`});
+    setScan(()=>analysisHTML({text:t},{head:`<h3>Liste lue sur la photo</h3>`}));
     scanResult.scrollIntoView({behavior:"smooth",block:"start"});
   }catch(err){
     st.textContent = err && err.code==="not_granted" ? "La lecture de photo n'a pas été autorisée. Tu peux recopier la liste à la main." : "La lecture de la photo n'a pas marché. Réessaie, ou recopie la liste à la main.";
@@ -689,7 +1136,7 @@ $("#ingrPhoto").addEventListener("change", async e=>{
 });
 
 /* ---------- recherche d'aliments ---------- */
-const INDEX = FOODS.map(f=>({name:f[0],keys:[f[0],...f[1].split(",")].map(s=>norm(s).trim()).filter(Boolean),level:f[2],types:f[3],why:f[4],portion:f[5]}));
+const INDEX = FOODS.map(f=>({name:f[0],keys:[f[0],...f[1].split(",")].map(s=>norm(s).trim()).filter(Boolean),level:f[2],types:f[3],why:f[4],portion:f[5],fams:foodFams(f[3]),all:FOOD_ALLERGENS[f[0]]||[]}));
 function searchFood(q){
   q=norm(q).trim(); if(!q) return [];
   const sc=[];
@@ -707,18 +1154,22 @@ function searchFood(q){
   return sc.sort((a,b)=>b[0]-a[0]).slice(0,7).map(x=>x[1]);
 }
 function foodHTML(f,example){
-  return (example?`<span class="example-badge">Exemple</span>`:"")+
-    verdictHTML(f.level, f.name, `${LABEL[f.level]} : ${f.level==="vert"?"pauvre en FODMAP":f.level==="orange"?"ça dépend de la quantité":"riche en FODMAP"}`)+
-    `<p>${esc(f.why)}</p><dl class="kv"><dt>Portion</dt><dd>${esc(f.portion)}</dd><dt>FODMAP</dt><dd>${esc(f.types)}</dd></dl>`+
-    `<p class="note">Portions indicatives par repas, d'après les données publiques de l'université Monash. Les seuils varient d'une personne à l'autre.</p>`;
+  const profile=prof();
+  let h=example?`<span class="example-badge">Exemple</span>`:"";
+  if(!watching(profile)){
+    h+=`<h3>${esc(f.name)}</h3>`+emptyProfileHTML()+`<p class="small">${esc(f.why)}</p><dl class="kv"><dt>Portion</dt><dd>${esc(f.portion)}</dd><dt>FODMAP</dt><dd>${esc(f.types)}</dd></dl>`;
+  }else{
+    h+=resultBlock(analyzeFood(f,profile),profile,f.name);
+  }
+  return h+`<p class="note">Portions indicatives par repas, d'après les données publiques de l'université Monash. Les seuils varient d'une personne à l'autre. La liste d'aliments est limitée : pour une allergie, lis toujours l'étiquette.</p>`;
 }
 const foodInput=$("#foodInput"), foodSugg=$("#foodSugg"), foodResult=$("#foodResult");
-function showFood(f){ foodResult.innerHTML=foodHTML(f); foodSugg.hidden=true; foodInput.value=f.name; }
+function showFood(f){ lastFood=()=>foodHTML(f); foodResult.innerHTML=lastFood(); foodSugg.hidden=true; foodInput.value=f.name; }
 foodInput.addEventListener("input",()=>{
   const res=searchFood(foodInput.value);
   if(!foodInput.value.trim()){ foodSugg.hidden=true; return; }
   if(!res.length){
-    foodSugg.hidden=true;
+    foodSugg.hidden=true; lastFood=null;
     foodResult.innerHTML=`<h3>« ${esc(foodInput.value)} » n'est pas encore dans ma liste</h3><p class="small muted">La liste contient environ ${FOODS.length} aliments courants. Essaie un autre nom${sample?", ou demande à Claude":""}.</p>`+
       (sample?`<button class="btn-soft" id="askBtn" type="button">Demander à Claude</button><div id="askOut"></div>`:"");
     const ab=$("#askBtn"); if(ab) ab.addEventListener("click",()=>askClaude(foodInput.value.trim()));
@@ -764,7 +1215,10 @@ function renderRecipes(){
 renderRecipes();
 
 /* ---------- état de départ : exemples ---------- */
-scanResult.innerHTML=analysisHTML("Tomates 85 %, huile d'olive, sucre, sel, oignon 2 %, basilic 1 %, ail en poudre, poivre",{example:true,head:`<h3>Sauce tomate au basilic</h3>`});
-foodResult.innerHTML=foodHTML(INDEX.find(x=>x.name==="Céleri (branche)"),true);
-try{ const t=localStorage.getItem("mvt-tab"); if(t && ["scan","food","recipes"].includes(t)) show(t); }catch(e){}
+setScan(()=>analysisHTML({text:"Tomates 85 %, huile d'olive, sucre, sel, oignon 2 %, basilic 1 %, ail en poudre, poivre. Peut contenir des traces de céleri."},{example:true,head:`<h3>Sauce tomate au basilic</h3>`}));
+lastFood=()=>foodHTML(INDEX.find(x=>x.name==="Céleri (branche)"),true); foodResult.innerHTML=lastFood();
+$("#dl-foods").innerHTML=[...new Set(FOODS.map(f=>f[0].replace(/ \(.*\)$/,"")))].map(n=>`<option value="${esc(n)}"></option>`).join("");
+updateChip(); renderProfile();
+try{ const t=localStorage.getItem("mvt-tab"); if(t && VIEWS.includes(t)) show(t); }catch(e){}
+if(!store.accepted) openOverlay("#welcome");
 </script>
